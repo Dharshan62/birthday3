@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Happy Birthday My Love ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --primary-pink:#ffb7c5;
+    --deep-pink:#ff8fab;
+    --glass-bg:rgba(255,255,255,0.28);
+    --glass-border:rgba(255,255,255,0.55);
+    --text-color:#5e3040;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body{
+    width:100%;
+    min-height:100%;
+}
+
+body{
+    font-family:'Gowun Dodum',sans-serif;
+    background:linear-gradient(135deg,#fff0f5 0%,#ffe4e1 100%);
+    color:var(--text-color);
+    overflow-x:hidden;
+    min-height:100dvh;
+    position:relative;
+}
+
+/* Background particles */
+#particles{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+    overflow:hidden;
+}
+
+.floating-heart{
+    position:absolute;
+    color:rgba(255,183,197,0.7);
+    font-size:20px;
+    animation:floatUp linear infinite;
+    will-change:transform, opacity;
+}
+
+@keyframes floatUp{
+    0%{
+        transform:translateY(100vh) rotate(0deg);
+        opacity:0;
+    }
+    10%{opacity:1;}
+    90%{opacity:1;}
+    100%{
+        transform:translateY(-10vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* Pages */
+.page{
+    position:fixed;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.8s ease;
+    z-index:1;
+    padding:20px;
+}
+
+.page.active{
+    opacity:1;
+    pointer-events:auto;
+    z-index:10;
+}
+
+.glass-card{
+    background:var(--glass-bg);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border:1px solid var(--glass-border);
+    border-radius:24px;
+    padding:1.5rem;
+    width:min(92vw, 420px);
+    text-align:center;
+    box-shadow:0 8px 32px rgba(0,0,0,0.1);
+    max-height:90vh;
+    overflow-y:auto;
+}
+
+h1,h2{
+    font-family:'Gaegu',cursive;
+    color:#d65db1;
+    margin-bottom:1rem;
+    line-height:1.1;
+}
+
+h1{
+    font-size:clamp(2rem, 7vw, 4rem);
+}
+
+h2{
+    font-size:clamp(1.7rem, 6vw, 3rem);
+}
+
+p{
+    font-size:clamp(0.95rem, 4vw, 1.1rem);
+    line-height:1.6;
+}
+
+/* Inputs */
+input{
+    width:100%;
+    padding:14px 16px;
+    border:none;
+    border-radius:14px;
+    margin-top:14px;
+    outline:none;
+    font-size:1rem;
+    text-align:center;
+}
+
+/* Buttons */
+button{
+    background:var(--deep-pink);
+    color:white;
+    border:none;
+    padding:12px 22px;
+    border-radius:999px;
+    font-size:1rem;
+    cursor:pointer;
+    margin-top:18px;
+    transition:transform 0.2s ease, opacity 0.2s ease;
+    width:100%;
+    max-width:260px;
+}
+
+button:active{
+    transform:scale(0.97);
+}
+
+button:hover{
+    opacity:0.95;
+}
+
+/* Music button */
+.music-btn{
+    position:fixed;
+    top:16px;
+    right:16px;
+    width:50px;
+    height:50px;
+    background:white;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:24px;
+    cursor:pointer;
+    z-index:100;
+    box-shadow:0 6px 18px rgba(0,0,0,0.12);
+    user-select:none;
+    -webkit-user-select:none;
+    touch-action:manipulation;
+}
+
+/* Envelope */
+.envelope-container{
+    cursor:pointer;
+    text-align:center;
+    z-index:2;
+    user-select:none;
+}
+
+.envelope-container img{
+    width:min(58vw, 220px);
+    height:auto;
+}
+
+/* Letter */
+#letterContent{
+    display:none;
+    transform:scale(0.9);
+    transition:transform 0.5s ease;
+}
+
+/* Gallery */
+.gallery-track{
+    display:flex;
+    gap:16px;
+    overflow-x:auto;
+    padding:16px 8px;
+    width:100%;
+    -webkit-overflow-scrolling:touch;
+    scroll-snap-type:x mandatory;
+}
+
+.photo-frame{
+    min-width:min(72vw, 280px);
+    height:min(90vw, 360px);
+    background:white;
+    padding:12px 12px 46px;
+    border-radius:8px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+    transform:rotate(-2deg);
+    scroll-snap-align:center;
+    flex-shrink:0;
+}
+
+.photo-frame:nth-child(even){
+    transform:rotate(2deg);
+}
+
+.photo-frame img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:4px;
+}
+
+/* Cake */
+.cake-container{
+    position:relative;
+    margin:16px 0 10px;
+}
+
+.cake-img{
+    width:min(65vw, 250px);
+    height:auto;
+}
+
+.flame{
+    position:absolute;
+    top:-18px;
+    left:50%;
+    transform:translateX(-50%);
+    width:20px;
+    height:30px;
+    background:orange;
+    border-radius:50%;
+    box-shadow:0 0 20px yellow;
+    animation:flicker 0.5s infinite alternate;
+    z-index:5;
+}
+
+.flame.off{
+    opacity:0;
+}
+
+@keyframes flicker{
+    from{ transform:translateX(-50%) scale(1); }
+    to{ transform:translateX(-50%) scale(1.1); }
+}
+
+/* Title */
+.memory-title{
+    font-family:'Gaegu', cursive;
+    font-size:clamp(2.2rem, 10vw, 4rem);
+    font-weight:700;
+    background:linear-gradient(90deg, #ff4d6d, #ff85a1, #ffc2d1, #ff4d6d);
+    background-size:300%;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:0 0 10px rgba(255,255,255,0.7), 0 0 20px rgba(255,77,109,0.6);
+    animation:glowMove 5s linear infinite;
+    margin-bottom:10px;
+    text-align:center;
+}
+
+@keyframes glowMove{
+    0%{ background-position:0%; }
+    100%{ background-position:300%; }
+}
+
+/* Responsive tweaks */
+@media (max-width: 480px){
+    .glass-card{
+        padding:1.25rem;
+    }
+
+    .music-btn{
+        width:44px;
+        height:44px;
+        font-size:22px;
+    }
+
+    button{
+        width:100%;
+        max-width:260px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<!-- AUDIO - Replace ./music.mp3 with your song URL -->
+<audio id="bgMusic" preload="auto" loop playsinline></audio>
+
+<div class="music-btn" id="musicBtn">🎵</div>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+    <div class="glass-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/8944/8944295.png" width="80" alt="gift icon">
+        <h1>Happy Birthday My Love ❤️</h1>
+        <p>I have a surprise for you baby...</p>
+
+        <input type="password" id="passwordInput" placeholder="Enter our special date (DDMM)" />
+        <button onclick="checkPassword()">Open Surprise</button>
+
+        <p id="errorMsg" style="color:red;display:none;margin-top:10px;">
+            Wrong Password 💔
+        </p>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+    <div class="envelope-container" onclick="openEnvelope()">
+        <img src="https://cdn-icons-png.flaticon.com/512/1047/1047711.png" alt="envelope">
+        <p style="margin-top:14px;">Tap to Open 💌</p>
+    </div>
+
+    <div id="letterContent" class="glass-card">
+        <h2>My Dear Love 💖</h2>
+        <p style="line-height:1.8;margin:18px 0;">
+            You are the best part of my life ❤️<br><br>
+            Every moment with you feels magical ✨<br><br>
+            Happy Birthday My Love 🎂
+        </p>
+        <button onclick="nextPage(3)">See Memories ➡️</button>
+    </div>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+    <h1 class="memory-title">our memories ❤️</h1>
+
+    <div class="gallery-track">
+        <div class="photo-frame">
+            <img src="https://cdn.corenexis.com/files/c/3137261720.jpg" alt="memory 1">
+        </div>
+        <div class="photo-frame">
+            <img src="https://cdn.corenexis.com/files/c/7694996720.jpg" alt="memory 2">
+        </div>
+        <div class="photo-frame">
+            <img src="https://cdn.corenexis.com/files/c/9972242720.jpg" alt="memory 3">
+        </div>
+    </div>
+
+    <button onclick="nextPage(4)">Final Surprise 🎂</button>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="page">
+    <div class="glass-card">
+        <h2>Make a Wish 🎂</h2>
+        <p>Tap button to blow candle</p>
+
+        <div class="cake-container">
+            <div id="candleFlame" class="flame"></div>
+            <img src="https://cdn-icons-png.flaticon.com/512/4525/4525693.png" class="cake-img" alt="cake">
+        </div>
+
+        <button onclick="blowOutCandle()">Blow Candle 🎉</button>
+
+        <div id="celebration" style="display:none;margin-top:16px;">
+            <h1 style="font-size:clamp(2rem, 8vw, 3rem);">Happy Birthday baby 🎉</h1>
+            <p>I Love You ❤️</p>
+        </div>
+    </div>
+</div>
+
+<script>
+
+const CORRECT_PASSWORD = "2204";
+const music = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+let isPlaying = false;
+
+/* ========================================
+   SETUP YOUR MUSIC URL HERE
+   ======================================== 
+   Replace YOUR_MUSIC_URL with direct link to:
+   - MP3 file
+   - Google Drive shareable link
+   - Dropbox link
+   - Any direct audio URL
+   
+   Example URLs:
+   - "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+   - "https://drive.google.com/uc?export=download&id=YOUR_FILE_ID"
+   
+   ======================================== */
+
+music.src = "WhatsApp Audio 2026-06-01 at 3.58.32 PM.mpeg"; // Change this to your song URL
+
+/* MOBILE SAFE MUSIC PLAY */
+async function playMusic(){
+    try{
+        await music.play();
+        isPlaying = true;
+        musicBtn.innerHTML = "🔊";
+    }catch(error){
+        console.log("Music will play after first interaction");
+    }
+}
+
+/* MUSIC BUTTON CLICK */
+musicBtn.addEventListener("click", function(e){
+    e.stopPropagation();
+    if(isPlaying){
+        music.pause();
+        isPlaying = false;
+        musicBtn.innerHTML = "🎵";
+    }else{
+        playMusic();
+    }
+});
+
+/* AUTO PLAY AFTER FIRST TOUCH/CLICK */
+function initAutoPlay(){
+    if(!isPlaying){
+        playMusic();
+    }
+}
+
+document.addEventListener("touchstart", initAutoPlay, { once:true });
+document.addEventListener("click", initAutoPlay, { once:true });
+
+/* PAGE CHANGE */
+function nextPage(pageNum){
+    document.querySelectorAll(".page").forEach(page=>{
+        page.classList.remove("active");
+    });
+    document.getElementById("page"+pageNum).classList.add("active");
+}
+
+/* PASSWORD CHECK */
+function checkPassword(){
+    let input = document.getElementById("passwordInput").value.trim();
+    
+    if(input === CORRECT_PASSWORD){
+        nextPage(2);
+    }else{
+        let err = document.getElementById("errorMsg");
+        err.style.display = "block";
+        setTimeout(()=>{
+            err.style.display = "none";
+        },2000);
+    }
+}
+
+/* ENVELOPE OPEN */
+function openEnvelope(){
+    document.querySelector(".envelope-container").style.display = "none";
+    let letter = document.getElementById("letterContent");
+    letter.style.display = "block";
+    setTimeout(()=>{
+        letter.style.transform = "scale(1)";
+    },100);
+}
+
+/* BLOW CANDLE */
+function blowOutCandle(){
+    document.getElementById("candleFlame").classList.add("off");
+    document.getElementById("celebration").style.display = "block";
+    createFireworks();
+}
+
+/* CREATE FLOATING HEARTS */
+function createParticles(){
+    const container = document.getElementById("particles");
+    for(let i=0;i<14;i++){
+        const heart = document.createElement("div");
+        heart.innerText = Math.random()>0.5 ? "❤️" : "💕";
+        heart.style.left = Math.random()*100 + "vw";
+        heart.style.animationDuration = (Math.random()*3+5)+"s";
+        heart.style.fontSize = (Math.random()*18+10)+"px";
+        container.appendChild(heart);
+        setTimeout(()=>{ heart.remove(); },8000);
+    }
+}
+
+/* CREATE FIREWORKS */
+function createFireworks(){
+    const container = document.getElementById("particles");
+    for(let i=0;i<30;i++){
+        const sparkle = document.createElement("div");
+        sparkle.innerText = "💥";
+        sparkle.style.position = "absolute";
+        sparkle.style.left = "50%";
+        sparkle.style.top = "50%";
+        sparkle.style.transition = "1s ease";
+        sparkle.style.fontSize = "18px";
+        sparkle.style.pointerEvents = "none";
+        container.appendChild(sparkle);
+        setTimeout(()=>{
+            sparkle.style.transform = 
+            `translate(${Math.random()*320-160}px, ${Math.random()*320-160}px) scale(0)`;
+            sparkle.style.opacity = "0";
+        },100);
+        setTimeout(()=>{ sparkle.remove(); },2000);
+    }
+}
+
+/* START ANIMATIONS */
+createParticles();
+setInterval(createParticles, 3000);
+
+</script>
+</body>
+</html>
